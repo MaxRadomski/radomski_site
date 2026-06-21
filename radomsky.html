@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Макс Рáдомский</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #111;
+      --muted: #888;
+      --line: #e5e5e5;
+      --bg: #fff;
+      --sidebar-w: 210px;
+    }
+
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── DESKTOP LAYOUT ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+      line-height: 1.3;
+    }
+
+    nav { flex: 1; }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav a i { font-size: 15px; }
+    nav a:hover { background: #f5f5f5; color: var(--ink); }
+    nav a.active { background: #f0f0f0; color: var(--ink); font-weight: 500; }
+
+    .sidebar-footer { font-size: 11px; color: #ccc; }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      padding: 2.5rem 3rem;
+      max-width: 760px;
+    }
+
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* ── BLOG ── */
+    .blog-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.15s;
+    }
+
+    .tag:hover, .tag.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .posts-grid { display: flex; flex-direction: column; }
+
+    .post-item {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: opacity 0.15s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .post-item:hover { opacity: 0.65; }
+    .post-item:first-child { border-top: 1px solid var(--line); }
+
+    .post-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .post-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #f0f0f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .post-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .post-excerpt {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-thumb {
+      width: 100px;
+      height: 70px;
+      background: #f0f0f0;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #ccc;
+    }
+
+    /* Featured post */
+    .post-featured {
+      padding: 0 0 1.5rem;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: opacity 0.15s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .post-featured:hover { opacity: 0.65; }
+
+    .featured-img {
+      width: 100%;
+      height: 220px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: 0.05em;
+    }
+
+    .featured-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .featured-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .featured-excerpt {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── HELP ── */
+    .consult-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.15s;
+    }
+
+    .consult-card:hover { border-color: #bbb; }
+
+    .consult-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .consult-title { font-size: 15px; font-weight: 500; }
+    .consult-price { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; margin-left: 1rem; }
+    .consult-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .portfolio-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .portfolio-card:hover { border-color: #bbb; }
+
+    .portfolio-img {
+      width: 100%;
+      height: 130px;
+      background: #f0f0f0;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #ccc;
+    }
+
+    .portfolio-body { padding: 1rem; }
+    .portfolio-title { font-size: 14px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .portfolio-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .portfolio-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 0.6rem;
+    }
+
+    .portfolio-tag {
+      font-size: 11px;
+      background: #f5f5f5;
+      color: #555;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ── ABOUT ── */
+    .about-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #ccc;
+      flex-shrink: 0;
+    }
+
+    .about-body { font-size: 14px; line-height: 1.75; color: #444; }
+    .about-body p { margin-bottom: 1rem; }
+
+    /* ── ARTICLE VIEW ── */
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      margin-bottom: 2rem;
+      transition: color 0.15s;
+    }
+
+    .article-back:hover { color: var(--ink); }
+
+    .article-header { margin-bottom: 2rem; }
+
+    .article-title {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .article-cover {
+      width: 100%;
+      height: 260px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #bbb;
+    }
+
+    .article-body { font-size: 15px; line-height: 1.8; color: #333; }
+    .article-body p { margin-bottom: 1.25rem; }
+    .article-body h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin: 2rem 0 0.75rem; }
+    .article-body blockquote {
+      border-left: 3px solid var(--ink);
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 16px;
+      color: #555;
+      font-style: italic;
+    }
+
+    /* ── FORMS / BUTTONS ── */
+    .form-row { margin-bottom: 1rem; }
+
+    .form-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.6rem 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      resize: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus { border-color: #999; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: #f5f5f5; border-color: #bbb; }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover { background: #333; }
+
+    /* ── MOBILE ── */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .mobile-logo {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .burger {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 14px;
+      cursor: pointer;
+      padding: 1px 0;
+    }
+
+    .burger span {
+      display: block;
+      height: 1.5px;
+      background: var(--ink);
+      transition: all 0.25s;
+      transform-origin: left center;
+    }
+
+    .burger.open span:nth-child(1) { transform: rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 53px;
+      background: var(--bg);
+      z-index: 99;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-nav.open { display: block; }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.85rem 0.5rem;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .mobile-nav a i { font-size: 18px; color: var(--muted); }
+
+    .mobile-content {
+      display: none;
+      padding: 1.5rem 1.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .layout { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-content { display: block; }
+    }
+
+    @media (min-width: 681px) {
+      .mobile-header,
+      .mobile-nav { display: none !important; }
+    }
+
+    /* notify */
+    .notify {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .notify.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ══ DESKTOP ══ -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Макс Рáдомский</div>
+    <nav id="desk-nav">
+      <a class="active" onclick="show('blog', this)">
+        <i class="ti ti-feather" aria-hidden="true"></i> О духе времени
+      </a>
+      <a onclick="show('help', this)">
+        <i class="ti ti-heart-handshake" aria-hidden="true"></i> Чем я могу помочь
+      </a>
+      <a onclick="show('portfolio', this)">
+        <i class="ti ti-briefcase" aria-hidden="true"></i> Портфолио проектов
+      </a>
+      <a onclick="show('about', this)">
+        <i class="ti ti-user" aria-hidden="true"></i> Обо мне
+      </a>
+      <a onclick="show('contact', this)">
+        <i class="ti ti-mail" aria-hidden="true"></i> Контакты
+      </a>
+    </nav>
+    <div class="sidebar-footer">© 2025 Макс Рáдомский</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ── BLOG ── -->
+    <section class="section visible" id="blog">
+      <div class="page-title">О духе времени</div>
+      <div class="page-subtitle">Размышления об эпохе, культуре и смысле</div>
+
+      <div class="blog-filters">
+        <div class="tag active" onclick="filterTag(this,'all')">Все</div>
+        <div class="tag" onclick="filterTag(this,'Культура')">Культура</div>
+        <div class="tag" onclick="filterTag(this,'Психология')">Психология</div>
+        <div class="tag" onclick="filterTag(this,'Технологии')">Технологии</div>
+        <div class="tag" onclick="filterTag(this,'Философия')">Философия</div>
+      </div>
+
+      <div class="posts-grid" id="posts-list"></div>
+    </section>
+
+    <!-- ── ARTICLE ── -->
+    <section class="section" id="article">
+      <div class="article-back" onclick="show('blog', document.querySelector('#desk-nav a'))">
+        <i class="ti ti-arrow-left"></i> Назад к записям
+      </div>
+      <div class="article-cover" id="article-cover">Обложка статьи</div>
+      <div class="article-header">
+        <div class="post-meta" id="article-meta"></div>
+        <div class="article-title" id="article-title"></div>
+      </div>
+      <div class="article-body" id="article-body"></div>
+    </section>
+
+    <!-- ── HELP ── -->
+    <section class="section" id="help">
+      <div class="page-title">Чем я могу вам помочь?</div>
+      <div class="page-subtitle">Индивидуальная работа для тех, кто ищет ориентиры</div>
+      <div style="margin-top:1.5rem">
+        <div class="consult-card">
+          <div class="consult-header">
+            <div class="consult-title">Личная встреча</div>
+            <div class="consult-price">8 000 ₽</div>
+          </div>
+          <div class="consult-desc">90 минут глубокого разговора о вашем пути, ценностях и точке, в которой вы находитесь прямо сейчас. Встречаемся в Москве.</div>
+          <button class="btn btn-primary" onclick="show('contact', document.querySelectorAll('#desk-nav a')[4])">Записаться</button>
+        </div>
+        <div class="consult-card">
+          <div class="consult-header">
+            <div class="consult-title">Онлайн-сессия</div>
+            <div class="consult-price">6 000 ₽</div>
+          </div>
+          <div class="consult-desc">Работа по видеосвязи — для тех, кто ценит гибкость и находится в любой точке мира. Zoom или Google Meet.</div>
+          <button class="btn btn-primary" onclick="show('contact', document.querySelectorAll('#desk-nav a')[4])">Записаться</button>
+        </div>
+        <div class="consult-card">
+          <div class="consult-header">
+            <div class="consult-title">Цикл встреч × 4</div>
+            <div class="consult-price">26 000 ₽</div>
+          </div>
+          <div class="consult-desc">Серия из четырёх сессий с возможностью глубокой трансформационной работы. Включает поддержку между встречами в мессенджере.</div>
+          <button class="btn" onclick="show('contact', document.querySelectorAll('#desk-nav a')[4])">Узнать подробнее</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PORTFOLIO ── -->
+    <section class="section" id="portfolio">
+      <div class="page-title">Портфолио проектов</div>
+      <div class="page-subtitle">Избранные работы и коллаборации</div>
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section class="section" id="about">
+      <div class="page-title">Обо мне</div>
+      <div style="margin-top:1.5rem; display:flex; gap:1.5rem; align-items:flex-start;">
+        <div class="about-photo">
+          <i class="ti ti-user" style="font-size:28px;color:#ccc" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div style="font-size:17px;font-weight:600;margin-bottom:3px;">Макс Рáдомский</div>
+          <div style="font-size:13px;color:var(--muted);">Философ · Практик · Автор</div>
+        </div>
+      </div>
+      <div class="about-body" style="margin-top:1.75rem;">
+        <p>Последние десять лет я исследую пространство между философией, психологией и культурой — в поисках инструментов, которые помогают людям жить осознанно в эпоху перемен.</p>
+        <p>Получил образование в [Университет], стажировался в Берлине и Токио. Веду блог «О духе времени» с 2018 года, провёл более 400 индивидуальных консультаций.</p>
+        <p>Мои тексты выходили в [Издание] и [Издание]. Верю, что умение думать медленно — один из самых ценных навыков нашего времени.</p>
+      </div>
+      <div style="margin-top:2rem; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="#" class="btn"><i class="ti ti-brand-telegram"></i> Telegram</a>
+        <a href="#" class="btn"><i class="ti ti-brand-instagram"></i> Instagram</a>
+        <a href="#" class="btn"><i class="ti ti-rss"></i> Подписаться на блог</a>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="section" id="contact">
+      <div class="page-title">Контакты</div>
+      <div class="page-subtitle">Отвечаю в течение двух рабочих дней</div>
+      <div style="max-width:440px; margin-top:1.5rem;">
+        <div class="form-row">
+          <label>Имя</label>
+          <input type="text" id="f-name" placeholder="Ваше имя">
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="f-email" placeholder="you@example.com">
+        </div>
+        <div class="form-row">
+          <label>Тема</label>
+          <input type="text" id="f-subject" placeholder="Консультация / Коллаборация / Другое">
+        </div>
+        <div class="form-row">
+          <label>Сообщение</label>
+          <textarea id="f-message" rows="5" placeholder="Расскажите о себе и о том, с чем хотите обратиться..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="submitForm()">
+          Отправить <i class="ti ti-send"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══ MOBILE HEADER ══ -->
+<header class="mobile-header">
+  <div class="mobile-logo">Макс Рáдомский</div>
+  <div class="burger" id="burger" onclick="toggleMenu()" aria-label="Открыть меню">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ══ MOBILE NAV ══ -->
+<nav class="mobile-nav" id="mob-nav">
+  <a onclick="showMobile('blog')"><i class="ti ti-feather"></i> О духе времени</a>
+  <a onclick="showMobile('help')"><i class="ti ti-heart-handshake"></i> Чем я могу помочь</a>
+  <a onclick="showMobile('portfolio')"><i class="ti ti-briefcase"></i> Портфолио проектов</a>
+  <a onclick="showMobile('about')"><i class="ti ti-user"></i> Обо мне</a>
+  <a onclick="showMobile('contact')"><i class="ti ti-mail"></i> Контакты</a>
+</nav>
+
+<!-- ══ MOBILE CONTENT ══ -->
+<div class="mobile-content" id="mob-content"></div>
+
+<!-- Notify toast -->
+<div class="notify" id="notify"></div>
+
+<script>
+  /* ── DATA ── */
+  const POSTS = [
+    {
+      id: 1,
+      tag: 'Философия',
+      date: '12 мая 2025',
+      time: '7 мин',
+      featured: true,
+      title: 'Почему мы потеряли способность скучать — и что с этим делать',
+      excerpt: 'Скука — это не враг продуктивности. Это пространство, в котором рождаются смыслы. Но современный мир сделал всё, чтобы мы никогда с ней не встречались.',
+      body: `<p>Последний раз, когда вы скучали — по-настоящему скучали, без телефона, без фонового подкаста, без чего-то «полезного» под рукой — когда это было? Большинство людей, которым я задаю этот вопрос, не могут вспомнить.</p>
+      <h2>Скука как пространство</h2>
+      <p>Философы давно знали то, что нейронаука только начинает подтверждать: состояние незанятого ума — это не пустота. Это активный режим работы мозга, в котором он интегрирует опыт, ищет связи, генерирует смыслы.</p>
+      <blockquote>«Умение ничего не делать — это высшая форма деятельности» — Лао-цзы</blockquote>
+      <p>Мы создали цивилизацию, в которой каждая пауза немедленно заполняется контентом. Очередь в кофейне — достаём телефон. Лифт — смотрим на экран. Первые секунды пробуждения — уже в ленте.</p>
+      <h2>Что мы теряем</h2>
+      <p>Когда мы устраняем скуку, мы устраняем вместе с ней способность к самостоятельному мышлению. Идеи требуют инкубации. Решения — паузы. Понимание себя — тишины.</p>
+      <p>Практика проста и трудна одновременно: выберите одно время в день, когда вы намеренно ничего не делаете. Просто сидите. Смотрите в окно. Позвольте себе заскучать.</p>`
+    },
+    {
+      id: 2,
+      tag: 'Культура',
+      date: '5 мая 2025',
+      time: '5 мин',
+      featured: false,
+      title: 'Ностальгия как политический инструмент',
+      excerpt: 'Почему лидеры и бренды апеллируют к прошлому — и как отличить живую память от манипуляции.',
+      body: `<p>«Сделаем снова великим». «Помните, как было хорошо». «Вернём то, что потеряли». Ностальгия — один из самых мощных политических инструментов последних десятилетий.</p>
+      <h2>Механизм работы</h2>
+      <p>Ностальгия апеллирует не к реальному прошлому, а к его образу — всегда более простому, более справедливому, более понятному, чем настоящее. Это нормальная психологическая функция: мозг сглаживает неприятные воспоминания и усиливает приятные.</p>
+      <p>Проблема начинается, когда этот механизм используется для политической мобилизации. Тогда «золотой век» превращается в инструмент исключения: было хорошо — для кого именно?</p>
+      <h2>Как распознать манипуляцию</h2>
+      <p>Живая память конкретна и противоречива. Манипулятивная ностальгия — однородна и не терпит вопросов. Если образ прошлого, который вам предлагают, выглядит слишком идеальным — это повод задуматься.</p>`
+    },
+    {
+      id: 3,
+      tag: 'Психология',
+      date: '28 апр 2025',
+      time: '4 мин',
+      featured: false,
+      title: 'Синдром постоянной готовности: когда отдых перестаёт восстанавливать',
+      excerpt: 'Мы физически находимся дома, но психологически — всегда на работе. Что происходит с нервной системой и как это изменить.',
+      body: `<p>Вы замечали, что после выходных чувствуете себя не отдохнувшим, а как будто «ничего не сделавшим»? Это не лень и не неблагодарность. Это симптом.</p>
+      <h2>Что такое постоянная готовность</h2>
+      <p>Нервная система эволюционно устроена под ритм: напряжение — расслабление, угроза — безопасность. Современная рабочая культура с её «всегда на связи» держит симпатическую нервную систему в постоянной активации.</p>
+      <p>Технически мы дома. Физически — в безопасности. Но психологически — продолжаем сканировать входящие, думать о задачах, быть «готовы» к звонку.</p>
+      <blockquote>Отдых — это не отсутствие работы. Это активное состояние восстановления.</blockquote>
+      <h2>Простые практики</h2>
+      <p>Ритуал завершения рабочего дня — физическое действие, которое сигнализирует мозгу: рабочий режим закончен. Это может быть короткая прогулка, смена одежды, запись в дневнике — что угодно, что создаёт границу.</p>`
+    },
+    {
+      id: 4,
+      tag: 'Технологии',
+      date: '19 апр 2025',
+      time: '6 мин',
+      featured: false,
+      title: 'ИИ как зеркало: что алгоритмы говорят нам о нас самих',
+      excerpt: 'Рекомендательные системы не просто отражают наши вкусы — они их формируют. Разбираем механизм и последствия.',
+      body: `<p>Когда YouTube рекомендует вам следующее видео, он не просто угадывает ваши предпочтения. Он их создаёт. Это тонкое, но принципиальное различие.</p>
+      <h2>Петля обратной связи</h2>
+      <p>Алгоритм обучается на том, что вы смотрите. Но то, что вы смотрите, частично определяется тем, что предлагает алгоритм. Со временем ваши «предпочтения» и логика алгоритма начинают совпадать — не потому что алгоритм вас понял, а потому что вы оба двигались навстречу.</p>
+      <p>Это не заговор. Это побочный эффект оптимизации вовлечённости. Но результат — сужение информационного поля и постепенное исчезновение случайных открытий.</p>
+      <h2>Что с этим делать</h2>
+      <p>Намеренно выходить за пределы рекомендованного. Читать авторов, с которыми вы не согласны. Смотреть фильмы, которые алгоритм вам никогда бы не предложил. Поддерживать в себе информационное разнообразие как гигиеническую практику.</p>`
+    },
+    {
+      id: 5,
+      tag: 'Философия',
+      date: '10 апр 2025',
+      time: '5 мин',
+      featured: false,
+      title: 'Медленность как сопротивление',
+      excerpt: 'В культуре скорости выбор делать что-то медленно становится радикальным политическим актом.',
+      body: `<p>Скорость стала моральной категорией. «Быстрый» — значит эффективный, успешный, современный. «Медленный» — значит отстающий, ленивый, несерьёзный. Мы интернализировали эту логику настолько, что сами требуем от себя постоянного ускорения.</p>
+      <h2>Политика темпа</h2>
+      <p>Но скорость — не нейтральная характеристика. Экономика внимания прямо заинтересована в том, чтобы мы двигались быстро: быстро листали, быстро решали, быстро покупали. Медленность невыгодна системе.</p>
+      <blockquote>Выбрать медленность — значит выйти из логики потребления хотя бы на время.</blockquote>
+      <p>Медленное чтение, долгая прогулка без цели, разговор без повестки — это не эскапизм. Это практика присутствия в собственной жизни.</p>`
+    },
+    {
+      id: 6,
+      tag: 'Культура',
+      date: '2 апр 2025',
+      time: '3 мин',
+      featured: false,
+      title: 'Что мы теряем, когда переезжаем в цифровое пространство',
+      excerpt: 'Онлайн-коммуникация удобна, но у неё есть слепые зоны — телесные, эмоциональные, ритуальные.',
+      body: `<p>Пандемия провела масштабный эксперимент: что происходит, когда всё общение переходит в цифру? Мы выяснили, что работа продолжается, дружба — с трудом, а ритуалы — почти нет.</p>
+      <h2>Телесное измерение общения</h2>
+      <p>Значительная часть человеческой коммуникации — невербальна и телесна. Пожатие руки, случайное прикосновение, совместное молчание в одном пространстве. Видеозвонок передаёт слова и мимику, но отсекает всё остальное.</p>
+      <p>Это не повод отказываться от цифровых инструментов. Но это повод относиться к офлайн-встречам как к чему-то ценному — не как к неудобной альтернативе звонку, а как к незаменимому опыту.</p>`
+    }
+  ];
+
+  const PORTFOLIO = [
+    { title: 'Курс «Философия повседневности»', desc: 'Онлайн-курс из 8 модулей для тех, кто хочет думать глубже о своей жизни и находить смыслы в ежедневном опыте.', tags: ['Образование', '2024'], link: '#' },
+    { title: 'Подкаст «Zeitgeist»', desc: '52 эпизода о культуре, идеях и людях, которые формируют наше время. Более 50 000 прослушиваний.', tags: ['Медиа', '2023–2024'], link: '#' },
+    { title: 'Книга «Скорость и смысл»', desc: 'Эссе о том, как найти ориентиры в эпоху постоянного ускорения. Издана в [Издательство].', tags: ['Издание', '2022'], link: '#' },
+    { title: 'Лекционный тур «Новая этика»', desc: '12 городов, более 3000 слушателей. Разговор о ценностях, ответственности и выборе в цифровую эпоху.', tags: ['Выступления', '2023'], link: '#' },
+    { title: 'Рубрика в [Издание]', desc: 'Ежемесячная колонка о культурных тенденциях и их влиянии на повседневную жизнь.', tags: ['Журналистика', '2021–2023'], link: '#' },
+    { title: 'Мастер-класс «Медленное мышление»', desc: 'Однодневный интенсив для команд и руководителей. Проведён для 12 компаний.', tags: ['Корпоративный', '2024'], link: '#' }
+  ];
+
+  /* ── RENDER BLOG ── */
+  function renderBlog(filter) {
+    const list = document.getElementById('posts-list');
+    const filtered = filter === 'all' ? POSTS : POSTS.filter(p => p.tag === filter);
+    list.innerHTML = filtered.map((p, i) => {
+      if (p.featured && filter === 'all') {
+        return `<div class="post-featured" onclick="openPost(${p.id})">
+          <div class="featured-img">Обложка статьи</div>
+          <div class="featured-label">Избранное</div>
+          <div class="featured-title">${p.title}</div>
+          <div class="post-meta" style="margin-top:0.5rem">
+            <span class="post-tag">${p.tag}</span>
+            <span>${p.date}</span>
+            <span>· ${p.time}</span>
+          </div>
+          <div class="featured-excerpt" style="margin-top:0.5rem">${p.excerpt}</div>
+        </div>`;
+      }
+      return `<div class="post-item" data-tag="${p.tag}" onclick="openPost(${p.id})">
+        <div>
+          <div class="post-meta">
+            <span class="post-tag">${p.tag}</span>
+            <span>${p.date}</span>
+            <span>· ${p.time}</span>
+          </div>
+          <div class="post-title">${p.title}</div>
+          <div class="post-excerpt">${p.excerpt}</div>
+        </div>
+        <div class="post-thumb">Фото</div>
+      </div>`;
+    }).join('');
+  }
+
+  function openPost(id) {
+    const post = POSTS.find(p => p.id === id);
+    if (!post) return;
+    document.getElementById('article-title').textContent = post.title;
+    document.getElementById('article-meta').innerHTML = `<span class="post-tag">${post.tag}</span><span>${post.date}</span><span>· ${post.time}</span>`;
+    document.getElementById('article-body').innerHTML = post.body;
+    show('article', null);
+  }
+
+  /* ── RENDER PORTFOLIO ── */
+  function renderPortfolio() {
+    const grid = document.getElementById('portfolio-grid');
+    grid.innerHTML = PORTFOLIO.map(p => `
+      <a class="portfolio-card" href="${p.link}">
+        <div class="portfolio-img">Обложка проекта</div>
+        <div class="portfolio-body">
+          <div class="portfolio-title">${p.title}</div>
+          <div class="portfolio-desc">${p.desc}</div>
+          <div class="portfolio-tags">
+            ${p.tags.map(t => `<span class="portfolio-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </a>`).join('');
+  }
+
+  /* ── NAV ── */
+  function show(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.getElementById(id).classList.add('visible');
+    document.querySelectorAll('#desk-nav a').forEach(a => a.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  function filterTag(el, tag) {
+    document.querySelectorAll('.blog-filters .tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderBlog(tag);
+  }
+
+  /* ── MOBILE ── */
+  function toggleMenu() {
+    document.getElementById('burger').classList.toggle('open');
+    document.getElementById('mob-nav').classList.toggle('open');
+  }
+
+  function showMobile(id) {
+    toggleMenu();
+    const c = document.getElementById('mob-content');
+    if (id === 'blog') {
+      c.innerHTML = `
+        <div class="page-title">О духе времени</div>
+        <div class="page-subtitle">Размышления об эпохе, культуре и смысле</div>
+        <div style="margin-top:1rem">
+          ${POSTS.map(p => `
+            <div style="padding:1.1rem 0;border-bottom:1px solid #e5e5e5;cursor:pointer" onclick="openMobilePost(${p.id})">
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:0.4rem">
+                <span style="font-size:11px;font-weight:500;background:#f0f0f0;padding:2px 8px;border-radius:4px">${p.tag}</span>
+                <span style="font-size:11px;color:#888">${p.date} · ${p.time}</span>
+              </div>
+              <div style="font-size:14px;font-weight:500;letter-spacing:-0.02em;line-height:1.4;margin-bottom:0.3rem">${p.title}</div>
+              <div style="font-size:13px;color:#888;line-height:1.6">${p.excerpt}</div>
+            </div>`).join('')}
+        </div>`;
+    } else if (id === 'help') {
+      c.innerHTML = `
+        <div class="page-title">Чем я могу вам помочь?</div>
+        <div class="page-subtitle">Индивидуальная работа</div>
+        ${[['Личная встреча','8 000 ₽','90 минут глубокого разговора о вашем пути.'],
+           ['Онлайн-сессия','6 000 ₽','Работа по видеосвязи из любой точки мира.'],
+           ['Цикл встреч × 4','26 000 ₽','Серия из четырёх сессий с поддержкой между встречами.']].map(([t,p,d]) => `
+        <div style="border:1px solid #e5e5e5;border-radius:10px;padding:1.25rem;margin-top:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:15px;font-weight:500">${t}</span>
+            <span style="font-size:14px;font-weight:600">${p}</span>
+          </div>
+          <div style="font-size:13px;color:#888;margin-bottom:1rem">${d}</div>
+          <button class="btn btn-primary" onclick="showMobile('contact')">Записаться</button>
+        </div>`).join('')}`;
+    } else if (id === 'portfolio') {
+      c.innerHTML = `
+        <div class="page-title">Портфолио проектов</div>
+        <div class="page-subtitle">Избранные работы</div>
+        ${PORTFOLIO.map(p => `
+        <div style="border:1px solid #e5e5e5;border-radius:10px;padding:1.25rem;margin-top:1rem">
+          <div style="font-size:15px;font-weight:500;margin-bottom:4px">${p.title}</div>
+          <div style="font-size:13px;color:#888;margin-bottom:0.6rem">${p.desc}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            ${p.tags.map(t=>`<span style="font-size:11px;background:#f5f5f5;color:#555;padding:2px 8px;border-radius:4px">${t}</span>`).join('')}
+          </div>
+        </div>`).join('')}`;
+    } else if (id === 'about') {
+      c.innerHTML = `
+        <div class="page-title">Обо мне</div>
+        <div style="margin-top:1.5rem;font-size:14px;line-height:1.75;color:#444">
+          <p style="margin-bottom:1rem">Последние десять лет я исследую пространство между философией, психологией и культурой.</p>
+          <p style="margin-bottom:1rem">Получил образование в [Университет], стажировался в Берлине и Токио. Веду блог с 2018 года.</p>
+          <p>Верю, что умение думать медленно — один из самых ценных навыков нашего времени.</p>
+        </div>`;
+    } else if (id === 'contact') {
+      c.innerHTML = `
+        <div class="page-title">Контакты</div>
+        <div style="margin-top:1.5rem">
+          <div class="form-row"><label>Имя</label><input type="text" placeholder="Ваше имя"></div>
+          <div class="form-row"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+          <div class="form-row"><label>Сообщение</label><textarea rows="4" placeholder="Ваше сообщение..."></textarea></div>
+          <button class="btn btn-primary" onclick="notify('Сообщение отправлено!')">Отправить <i class="ti ti-send"></i></button>
+        </div>`;
+    }
+  }
+
+  function openMobilePost(id) {
+    const p = POSTS.find(x => x.id === id);
+    if (!p) return;
+    const c = document.getElementById('mob-content');
+    c.innerHTML = `
+      <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#888;cursor:pointer;margin-bottom:1.5rem" onclick="showMobile('blog');toggleMenu()">
+        <i class="ti ti-arrow-left"></i> Назад
+      </div>
+      <div style="width:100%;height:200px;background:#f0f0f0;border-radius:8px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;font-size:11px;color:#bbb">Обложка</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:0.75rem">
+        <span style="font-size:11px;font-weight:500;background:#f0f0f0;padding:2px 8px;border-radius:4px">${p.tag}</span>
+        <span style="font-size:11px;color:#888">${p.date} · ${p.time}</span>
+      </div>
+      <div style="font-size:20px;font-weight:600;letter-spacing:-0.03em;line-height:1.3;margin-bottom:1.25rem">${p.title}</div>
+      <div style="font-size:15px;line-height:1.8;color:#333">${p.body}</div>`;
+  }
+
+  /* ── FORM ── */
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) { notify('Пожалуйста, заполните имя и email'); return; }
+    notify('Сообщение отправлено! Отвечу в течение двух дней.');
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-subject').value = '';
+    document.getElementById('f-message').value = '';
+  }
+
+  /* ── TOAST ── */
+  function notify(msg) {
+    const el = document.getElementById('notify');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  /* ── INIT ── */
+  renderBlog('all');
+  renderPortfolio();
+</script>
+</body>
+</html>
